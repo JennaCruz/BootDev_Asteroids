@@ -1,7 +1,8 @@
 import pygame
 
 from circleshape import *
-from constants import PLAYER_RADIUS, LINE_WIDTH, PLAYER_SPEED, PLAYER_TURN_SPEED
+from constants import LINE_WIDTH, PLAYER_RADIUS, PLAYER_SPEED, PLAYER_TURN_SPEED
+
 
 class Player(CircleShape):
     def __init__(self, x: float, y: float) -> None:
