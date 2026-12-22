@@ -5,12 +5,20 @@ from logger import log_state
 from player import Player
 
 def main():
+    # pygame init and display init
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    # frame timing variables
     clock = pygame.time.Clock()
     dt = 0.0
 
+    # group init
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    # player init
+    Player.containers = (updatable, drawable)
     player_sprite = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     while True:
@@ -23,11 +31,12 @@ def main():
         # make background black
         screen.fill("black")
 
-        # draw player sprite
-        player_sprite.draw(screen)
+        # update updatable container
+        updatable.update(dt)
 
-        # update player position & rotation
-        player_sprite.update(dt)
+        # draw all sprites
+        for sprite in drawable:
+            sprite.draw(screen)
 
         # display buffer to screen
         pygame.display.flip()
