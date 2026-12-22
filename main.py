@@ -23,8 +23,11 @@ def main():
         # make background black
         screen.fill("black")
 
-        #draw player sprite
+        # draw player sprite
         player_sprite.draw(screen)
+
+        # update player position & rotation
+        player_sprite.update(dt)
 
         # display buffer to screen
         pygame.display.flip()
