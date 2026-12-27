@@ -6,6 +6,7 @@ from asteroidfield import *
 from constants import *
 from logger import *
 from player import Player
+from shot import Shot
 
 
 def main():
@@ -21,6 +22,7 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
 
     # player init
     Player.containers = (updatable, drawable)
@@ -29,7 +31,10 @@ def main():
     # asteroid init
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
-    asteroid_field = AsteroidField()
+    AsteroidField()
+
+    # shots init
+    Shot.containers = (shots, updatable, drawable)
 
     while True:
         log_state()
